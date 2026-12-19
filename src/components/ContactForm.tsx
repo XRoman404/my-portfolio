@@ -30,7 +30,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="rounded-xl border border-white/[0.08] bg-[#11151C] p-5 sm:p-7">
+    <form onSubmit={submit} noValidate className="cyber-card rounded-xl border border-emerald-500/20 bg-[#0F172A]/85 p-5 transition hover:border-[#16C784]/70 hover:shadow-[0_0_24px_rgba(22,199,132,0.14)] sm:p-7">
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="text-sm text-[#C9D1DC]">
           Name

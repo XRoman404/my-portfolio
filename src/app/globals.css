@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #090B0F;
+  --background: #090E17;
   --foreground: #F3F5F8;
   --secondary: #94A3B8;
   --accent: #10B981;
@@ -20,7 +20,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   overflow-x: hidden;
-  background: #090B0F;
+  background: #090E17;
   color: #F3F5F8;
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
@@ -29,11 +29,107 @@ body {
 
 .hero-grid {
   background:
-    radial-gradient(circle at 78% 34%, rgba(16,185,129,.065), transparent 22rem),
-    linear-gradient(rgba(148,163,184,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148,163,184,.035) 1px, transparent 1px);
+    radial-gradient(circle at 82% 42%, rgba(22,199,132,.12), transparent 24rem),
+    radial-gradient(circle at 14% 70%, rgba(22,199,132,.035), transparent 18rem),
+    linear-gradient(rgba(148,163,184,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,.045) 1px, transparent 1px);
   background-size: auto, 44px 44px, 44px 44px;
   background-position: 0 0;
+}
+
+.section-surface {
+  background:
+    radial-gradient(circle at 86% 20%, rgba(22,199,132,.025), transparent 22rem),
+    #0B111E;
+}
+
+.cyber-outline {
+  -webkit-text-stroke: 1.5px rgba(22,199,132,.55);
+  color: transparent;
+  text-shadow: 0 0 22px rgba(22,199,132,.055);
+}
+
+.cyber-card {
+  position: relative;
+  overflow: hidden;
+}
+.cyber-card::before,
+.cyber-card::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  transition: border-color 180ms ease;
+}
+.cyber-card::before {
+  left: 7px;
+  top: 7px;
+  border-left: 1px solid rgba(22,199,132,.22);
+  border-top: 1px solid rgba(22,199,132,.22);
+}
+.cyber-card::after {
+  right: 7px;
+  bottom: 7px;
+  border-right: 1px solid rgba(22,199,132,.14);
+  border-bottom: 1px solid rgba(22,199,132,.14);
+}
+.filter-tab {
+  position: relative;
+  border-radius: 6px;
+}
+.filter-tab::before,
+.filter-tab::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.filter-tab::before {
+  left: 3px;
+  top: 3px;
+  border-left: 1px solid #16C784;
+  border-top: 1px solid #16C784;
+}
+.filter-tab::after {
+  right: 3px;
+  bottom: 3px;
+  border-right: 1px solid #16C784;
+  border-bottom: 1px solid #16C784;
+}
+.filter-tab:hover::before,
+.filter-tab:hover::after,
+.filter-tab.active-filter::before,
+.filter-tab.active-filter::after {
+  opacity: 1;
+}
+.mono-badge {
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.cyber-card:hover::before,
+.cyber-card:hover::after {
+  border-color: rgba(22,199,132,.55);
+}
+
+.cyber-orbit {
+  box-shadow: 0 0 42px rgba(22,199,132,.08), inset 0 0 22px rgba(22,199,132,.035);
+  animation: orbit-pulse 4s ease-in-out infinite;
+}
+
+.radar-pulse {
+  filter: drop-shadow(0 0 8px rgba(22,199,132,.28));
+  animation: radar-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes orbit-pulse {
+  50% { box-shadow: 0 0 58px rgba(22,199,132,.14), inset 0 0 28px rgba(22,199,132,.06); }
+}
+@keyframes radar-pulse {
+  50% { opacity: .55; transform: scale(.94); }
 }
 
 .section-kicker {
@@ -67,7 +163,7 @@ body {
   min-height: 44px;
   border: 1px solid rgba(255,255,255,.09);
   border-radius: 8px;
-  background: #0C0F14;
+  background: #080D16;
   padding: 11px 13px;
   color: #F3F5F8;
   font-size: 14px;

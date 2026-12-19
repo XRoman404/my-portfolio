@@ -15,7 +15,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "[YOUR NAME] — Cyber Security Portfolio",
+  title: "INAM UL HASSAN ROMAN — Cyber Security Portfolio",
   description: "Cyber Security Analyst and Penetration Tester portfolio.",
 };
 

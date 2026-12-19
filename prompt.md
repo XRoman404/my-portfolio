@@ -40,8 +40,8 @@ PAGES & SECTIONS TO BUILD:
      - Structured 2-column split or bento grid contrasting:
        - *Offensive Security & Pentesting* (Web/API recon, auth bypass testing, privilege escalation, reporting & remediation guidance)
        - *Security Analysis & Defense* (Log triage, threat hunting, alert tuning, vulnerability prioritization, hardening)
-   - **Vibe Engineering & Security Workflow (`#workflow`):**
-     - A crisp 4-step horizontal/vertical progression showing how AI-assisted development (Antigravity IDE, TypeScript, automation scripts) is combined with strict manual verification, code review, and threat modeling.
+   - **Security Methodology (`#methodology`):**
+     - A crisp 4-step horizontal/vertical progression covering reconnaissance, controlled testing, triage, remediation, and re-testing.
    - **Contact Section (`#contact`):**
      - Clean split layout: Left side with direct channels (Email, GitHub, LinkedIn, PGP/Security note) and scope disclaimer (`Authorized engagements & inquiries only`); Right side with a dark-styled inquiry form (Name, Email, Inquiry Type dropdown, Message, Submit button with loading/success feedback).
 

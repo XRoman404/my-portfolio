@@ -21,10 +21,10 @@ export function WorkGrid() {
             key={filter}
             type="button"
             onClick={() => setActive(filter)}
-            className={`shrink-0 rounded-full border px-4 py-2 text-xs font-medium transition ${
+            className={`filter-tab shrink-0 rounded-md border px-4 py-2 text-xs font-medium transition ${
               active === filter
-                ? "border-emerald-400/30 bg-emerald-400/[0.10] text-emerald-300"
-                : "border-white/[0.08] text-[#94A3B8] hover:border-white/[0.16] hover:text-[#F3F5F8]"
+                ? "active-filter border-[#16C784]/70 bg-emerald-400/[0.10] text-emerald-300"
+                : "border-emerald-500/20 text-[#94A3B8] hover:border-[#16C784]/70 hover:text-[#F3F5F8]"
             }`}
           >
             {filter}
@@ -34,7 +34,7 @@ export function WorkGrid() {
 
       <div className="grid gap-5 md:grid-cols-2">
         {visible.map((item) => (
-          <article key={item.slug} className="group flex min-h-[290px] flex-col rounded-xl border border-white/[0.08] bg-[#11151C] p-6 transition duration-300 hover:border-emerald-400/20 hover:shadow-[0_16px_50px_rgba(16,185,129,0.04)] sm:p-7">
+          <article key={item.slug} className="cyber-card group flex min-h-[290px] flex-col rounded-xl border border-emerald-500/20 bg-[#0F172A]/85 p-6 transition duration-300 hover:border-[#16C784]/70 hover:shadow-[0_0_24px_rgba(22,199,132,0.14)] sm:p-7">
             <div className="mb-5 flex flex-wrap items-center gap-2">
               <span className={`mono-badge severity-${item.severity.toLowerCase()}`}>{item.severity}</span>
               <span className="mono-badge">{item.category}</span>
