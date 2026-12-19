@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  Braces,
   CircleCheck,
   Code2,
   Link2,
@@ -13,11 +12,11 @@ import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { WorkGrid } from "@/components/WorkGrid";
 
-const workflow = [
-  { number: "01", title: "Scope & Threat Model", text: "Define authorization boundaries, assets, assumptions, and rules of engagement." },
-  { number: "02", title: "AI-Assisted Exploration", text: "Accelerate evidence collection and analysis with constrained, auditable tooling." },
-  { number: "03", title: "Manual Verification", text: "Validate every signal, reproduce findings safely, and remove automation noise." },
-  { number: "04", title: "Review & Remediation", text: "Translate results into prioritized fixes with clear owner-ready guidance." },
+const methodology = [
+  { number: "01", title: "Recon & Attack Surface", text: "Asset enumeration, endpoint discovery, service fingerprinting, and trust-boundary mapping." },
+  { number: "02", title: "Manual & Automated Testing", text: "Business logic analysis, auth/access-control checks, injection vectors, and configuration review." },
+  { number: "03", title: "Triage & Risk Validation", text: "Eliminating false positives, analyzing telemetry/logs, and scoring real-world exploitability." },
+  { number: "04", title: "Remediation & Re-Testing", text: "Clear developer-ready fix guidance, defensive hardening rules, and post-patch verification." },
 ];
 
 export default function Home() {
@@ -99,25 +98,19 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="workflow" className="scroll-mt-20 py-20 lg:py-28">
+      <section id="methodology" className="scroll-mt-20 py-20 lg:py-28">
         <div className="mx-auto max-w-[1180px] px-5 lg:px-8">
           <div className="mb-10 max-w-2xl">
-            <p className="section-kicker">03 // WORKFLOW</p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#F3F5F8] sm:text-4xl">Vibe engineering, with controls</h2>
-            <p className="mt-4 text-sm leading-7 text-[#94A3B8]">AI accelerates the loop. Manual review remains the quality gate.</p>
+            <p className="section-kicker">03 // METHODOLOGY</p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#F3F5F8] sm:text-4xl">Structured testing, verified findings</h2>
+            <p className="mt-4 text-sm leading-7 text-[#94A3B8]">Every engagement and lab assessment follows a disciplined loop—from attack-surface discovery to reproducible validation and actionable remediation.</p>
           </div>
           <div className="grid gap-4 lg:grid-cols-4">
-            {workflow.map((step) => (
+            {methodology.map((step) => (
               <div key={step.number} className="relative rounded-xl border border-white/[0.08] bg-[#11151C] p-6">
-                <span className="font-mono text-[11px] text-emerald-300">{step.number}</span>
-                <h3 className="mt-5 text-base font-semibold text-[#F3F5F8]">{step.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-[#94A3B8]">{step.text}</p>
+                <span className="font-mono text-[11px] text-emerald-300">{step.number} // {step.title}</span>
+                <p className="mt-5 text-sm leading-6 text-[#94A3B8]">{step.text}</p>
               </div>
-            ))}
-          </div>
-          <div className="mt-5 flex flex-wrap gap-3">
-            {["Antigravity IDE", "TypeScript", "Automation Scripts", "Threat Modeling"].map((item) => (
-              <span key={item} className="mono-badge"><Braces size={11} /> {item}</span>
             ))}
           </div>
         </div>
