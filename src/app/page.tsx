@@ -40,9 +40,22 @@ export default function Home() {
               </span>
               <span className="mt-2 block text-[#F3F5F8]">ANALYST &amp; PENTESTER</span>
             </h1>
-            <p className="mx-auto mt-7 max-w-xl border-l-2 border-[#16C784] pl-4 text-left text-sm leading-7 text-[#A7B3C2] sm:text-base">
-              Penetration testing, vulnerability assessment, network defense, and security engineering for web applications and infrastructure.
-            </p>
+            <div className="relative mx-auto mt-7 max-w-2xl overflow-hidden rounded-xl border border-emerald-500/30 bg-[#070B0E]/90 p-5 text-left shadow-[0_0_40px_rgba(16,185,129,0.08)] sm:p-6 lg:mx-0">
+              <span aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-4 w-4 border-l border-t border-emerald-400/70" />
+              <span aria-hidden="true" className="pointer-events-none absolute right-0 top-0 h-4 w-4 border-r border-t border-emerald-400/70" />
+              <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-4 w-4 border-b border-l border-emerald-400/70" />
+              <span aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-4 w-4 border-b border-r border-emerald-400/70" />
+              <div className="flex flex-col gap-3 border-b border-white/[0.08] pb-4 sm:flex-row sm:items-center sm:justify-between">
+                <span className="font-mono text-xs text-emerald-400">root@roman-sec:~$ whoami --profile</span>
+                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/[0.08] px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide text-emerald-300">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                  CEH // VAPT // ACTIVE
+                </span>
+              </div>
+              <p className="mt-4 text-base leading-relaxed text-slate-200 md:text-lg">
+                I’m <strong className="font-semibold text-white">Inam Ul Hassan Roman</strong>, a <strong className="font-semibold text-emerald-300">Certified Ethical Hacker (CEH)</strong>, <strong className="font-semibold text-emerald-300">Penetration Tester</strong>, and <strong className="font-semibold text-emerald-300">Security Analyst</strong> focused on <strong className="font-semibold text-white">authorized VAPT</strong>, web and API security, <strong className="font-semibold text-white">Active Directory hardening</strong>, and network defense. Combining CCNA-level networking, <strong className="font-semibold text-white">FortiGate firewall security</strong>, and <strong className="font-semibold text-emerald-300">Python/Agentic AI security automation</strong>, I turn complex attack surfaces into resilient systems.
+              </p>
+            </div>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
               <Link href="#work" className="flex h-12 items-center justify-center gap-2 rounded-lg border border-[#16C784] bg-[#16C784] px-5 text-sm font-bold text-[#07110D] transition hover:bg-[#34D399] hover:shadow-[0_0_24px_rgba(22,199,132,0.25)]">
                 Explore Writeups <ArrowRight size={16} />
