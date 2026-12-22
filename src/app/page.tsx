@@ -47,9 +47,9 @@ export default function Home() {
               <span aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-4 w-4 border-b border-r border-emerald-400/70" />
               <div className="flex flex-col gap-3 border-b border-white/[0.08] pb-4 sm:flex-row sm:items-center sm:justify-between">
                 <span className="font-mono text-xs text-emerald-400">root@roman-sec:~$ whoami --profile</span>
-                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/[0.08] px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide text-emerald-300">
+                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/[0.08] px-2.5 py-1 font-mono text-[11px] tracking-wider text-emerald-300/90">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-                  CEH // VAPT // ACTIVE
+                  OFFENSIVE &amp; DEFENSIVE OPS
                 </span>
               </div>
               <p className="mt-4 text-base leading-relaxed text-slate-200 md:text-lg">
