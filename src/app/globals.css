@@ -125,11 +125,53 @@ body {
   animation: radar-pulse 2.4s ease-in-out infinite;
 }
 
+.robot-badge,
+.chatbot-launcher {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#0F172A, #0F172A) padding-box,
+    linear-gradient(135deg, rgba(34,211,238,.62), rgba(22,199,132,.66)) border-box;
+}
+
+.chatbot-launcher {
+  box-shadow: 0 0 24px rgba(22,199,132,.25);
+}
+
+.robot-eye {
+  filter: drop-shadow(0 0 3px rgba(34,211,238,.9));
+}
+
+.robot-wave-arm {
+  animation: robot-wave 1.3s ease-in-out 4;
+}
+
+.chatbot-launcher:hover .robot-wave-arm,
+.chatbot-launcher:focus-visible .robot-wave-arm {
+  animation: robot-wave 1.1s ease-in-out infinite;
+}
+
+.chatbot-panel {
+  animation: chatbot-panel-enter 180ms ease-out both;
+  transform-origin: top right;
+}
+
 @keyframes orbit-pulse {
   50% { box-shadow: 0 0 58px rgba(22,199,132,.14), inset 0 0 28px rgba(22,199,132,.06); }
 }
 @keyframes radar-pulse {
   50% { opacity: .55; transform: scale(.94); }
+}
+@keyframes robot-wave {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(-24deg); }
+  40% { transform: rotate(22deg); }
+  60% { transform: rotate(-20deg); }
+  80% { transform: rotate(18deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes chatbot-panel-enter {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .section-kicker {
@@ -194,5 +236,12 @@ a.channel-link:hover { border-color: rgba(52,211,153,.20); color: #F3F5F8; }
 @media (max-width: 640px) {
   .hero-grid {
     background-size: auto, 32px 32px, 32px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robot-wave-arm,
+  .chatbot-panel {
+    animation: none !important;
   }
 }

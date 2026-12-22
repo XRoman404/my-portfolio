@@ -30,7 +30,7 @@ export default function Home() {
               <KeyRound size={20} strokeWidth={1.6} />
             </div>
             <p className="mx-auto max-w-full break-words font-mono text-[15px] font-black uppercase tracking-[0.16em] text-[#F3F5F8] drop-shadow-[0_0_12px_rgba(22,199,132,0.35)] sm:text-[19px] lg:mx-0 lg:text-[22px]">
-              <span className="text-[#16C784]">// </span>INAM UL HASSAN ROMAN
+              <span className="text-[#16C784]">{"// "}</span>INAM UL HASSAN ROMAN
             </p>
             <h1 className="mt-5 text-[38px] font-black leading-[0.98] tracking-[-0.035em] sm:text-[58px] lg:text-[64px] xl:text-[72px]">
               <span className="cyber-outline block">OFFENSIVE &amp; DEFENSIVE</span>
@@ -131,7 +131,7 @@ export default function Home() {
           <div className="grid gap-4 lg:grid-cols-4">
             {methodology.map((step) => (
               <div key={step.number} className="cyber-card relative rounded-xl border border-emerald-500/20 bg-[#0F172A]/85 p-6 transition hover:border-[#16C784]/70 hover:shadow-[0_0_24px_rgba(22,199,132,0.14)]">
-                <span className="font-mono text-[11px] text-emerald-300">{step.number} // {step.title}</span>
+                <span className="font-mono text-[11px] text-emerald-300">{step.number}{" // "}{step.title}</span>
                 <p className="mt-5 text-sm leading-6 text-[#94A3B8]">{step.text}</p>
               </div>
             ))}
