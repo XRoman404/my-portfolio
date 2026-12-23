@@ -108,11 +108,25 @@ export function RomanAssistant() {
     setIsSending(true);
 
     try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: conversation.slice(-8) }),
-      });
+      const request = () =>
+        fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: conversation.slice(-6) }),
+        });
+      let response: Response;
+      try {
+        response = await request();
+      } catch {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        try {
+          response = await request();
+        } catch (sendError) {
+          throw new Error("Unable to reach the assistant. Please try again.", {
+            cause: sendError,
+          });
+        }
+      }
 
       let result: unknown;
       try {

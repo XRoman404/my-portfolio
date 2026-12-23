@@ -1,15 +1,15 @@
 import { NextResponse } from "next/server";
 
+export const maxDuration = 30;
+
 const MODEL_FALLBACKS = [
-  "openrouter/free",
-  "google/gemma-4-31b-it:free",
-  "google/gemma-4-26b-a4b-it:free",
-  "prime-intellect/intellect-4:free",
+  "openrouter/auto",
+  "meta-llama/llama-3.3-70b-instruct:free",
 ];
-const MAX_MESSAGES = 8;
+const MAX_MESSAGES = 6;
 const MAX_MESSAGE_LENGTH = 2_000;
 const MAX_BODY_LENGTH = 48_000;
-const MODEL_TIMEOUT_MS = 12_000;
+const MODEL_TIMEOUT_MS = 4_500;
 const MAX_LOGGED_UPSTREAM_BODY_LENGTH = 2_000;
 const MAINTENANCE_REPLY =
   "Comms channel is currently in maintenance. Reach Roman directly at crackaa404@gmail.com or on Instagram @roman_xsec.";
@@ -196,8 +196,8 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           model,
           messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
-          temperature: 0.65,
-          max_tokens: 650,
+          temperature: 0.4,
+          max_tokens: 350,
         }),
         cache: "no-store",
         signal: controller.signal,
