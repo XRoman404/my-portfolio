@@ -153,7 +153,10 @@ export async function POST(request: Request) {
     console.error(
       "Roman Assistant is unavailable because OPENROUTER_API_KEY is missing or blank.",
     );
-    return NextResponse.json({ reply: MAINTENANCE_REPLY });
+    return NextResponse.json(
+      { error: "missing_key", reply: MAINTENANCE_REPLY },
+      { status: 503 },
+    );
   }
 
   const contentLength = Number(request.headers.get("content-length") ?? 0);
@@ -205,7 +208,7 @@ export async function POST(request: Request) {
 
       const upstreamBody = await upstream.text();
       if (!upstream.ok) {
-        console.warn("OpenRouter request failed.", {
+        console.warn("OpenRouter request failed; trying the next model.", {
           model,
           status: upstream.status,
           body: sanitizeUpstreamErrorBody(upstreamBody, apiKey),
@@ -239,7 +242,7 @@ export async function POST(request: Request) {
   }
 
   console.error(
-    "OpenRouter exhausted all configured models; returning the assistant fallback reply.",
+    "OpenRouter exhausted all configured models; returning an upstream error.",
   );
-  return NextResponse.json({ reply: MAINTENANCE_REPLY });
+  return jsonError(MAINTENANCE_REPLY, 502);
 }
