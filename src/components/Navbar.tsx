@@ -17,7 +17,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-emerald-400/[0.08] bg-[#090E17]/90 backdrop-blur-md">
-      <nav className="mx-auto grid h-[72px] max-w-[1180px] grid-cols-[1fr_auto] items-center px-5 lg:grid-cols-[1fr_auto_1fr] lg:px-8" aria-label="Primary navigation">
+      <nav className="mx-auto grid h-[72px] max-w-[1180px] grid-cols-[1fr_auto_72px] items-center px-5 lg:grid-cols-[1fr_auto_1fr_72px] lg:px-8" aria-label="Primary navigation">
         <div className="hidden items-center justify-center gap-7 lg:col-start-2 lg:flex">
           {links.map((link) => (
             <Link key={link.label} href={link.href} className="nav-link text-sm text-[#94A3B8] transition hover:text-[#F3F5F8]">

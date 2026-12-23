@@ -186,7 +186,7 @@ export function RomanAssistant() {
       {isOpen && (
         <section
           aria-label="Roman Assistant"
-          className="assistant-panel fixed bottom-24 right-4 z-50 flex h-[min(620px,calc(100dvh-8rem))] max-h-[calc(100dvh-8rem)] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-emerald-500/30 bg-[#070B0E]/95 shadow-[0_0_48px_rgba(16,185,129,0.12)] backdrop-blur-xl sm:right-6"
+          className="assistant-panel fixed top-20 right-4 z-50 flex h-[min(620px,80vh)] max-h-[min(80vh,calc(100dvh-6rem))] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-emerald-500/30 bg-[#070B0E]/95 shadow-[0_0_48px_rgba(16,185,129,0.12)] backdrop-blur-xl md:right-6"
         >
           <header className="flex items-center justify-between border-b border-emerald-500/20 px-4 py-3.5">
             <div className="flex items-center gap-3">
@@ -286,14 +286,14 @@ export function RomanAssistant() {
                     Retry
                   </button>
                 )}
-                {copyError && (
-                  <p className="text-xs text-slate-400" role="status">
-                    Clipboard access is unavailable. Select the response to copy it.
-                  </p>
-                )}
-                <div ref={endOfMessagesRef} />
               </div>
             )}
+            {copyError && (
+              <p className="text-xs text-slate-400" role="status">
+                Clipboard access is unavailable. Select the response to copy it.
+              </p>
+            )}
+            <div ref={endOfMessagesRef} />
           </div>
 
           <form onSubmit={submit} className="border-t border-emerald-500/20 p-3">
@@ -327,7 +327,7 @@ export function RomanAssistant() {
         onClick={() => setIsOpen((open) => !open)}
         aria-label={isOpen ? "Close Roman Assistant" : "Open Roman Assistant"}
         aria-expanded={isOpen}
-        className="fixed bottom-5 right-4 z-50 grid h-14 w-14 place-items-center rounded-full border border-emerald-500/40 bg-[#070B0E] text-emerald-300 shadow-[0_0_28px_rgba(16,185,129,0.2)] transition hover:border-emerald-400/70 hover:bg-[#0B1114] hover:text-emerald-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 sm:right-6"
+        className="fixed top-4 right-4 z-50 grid h-14 w-14 place-items-center rounded-full border border-emerald-500/40 bg-[#070B0E] text-emerald-300 shadow-[0_0_28px_rgba(16,185,129,0.2)] transition hover:border-emerald-400/70 hover:bg-[#0B1114] hover:text-emerald-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 md:top-5 md:right-6"
       >
         {isOpen ? <X size={23} /> : <Bot size={25} />}
       </button>

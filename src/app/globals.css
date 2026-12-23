@@ -120,17 +120,6 @@ body {
   animation: orbit-pulse 4s ease-in-out infinite;
 }
 
-.hero-portrait {
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
-    linear-gradient(to bottom, #000 0%, #000 68%, transparent 82%);
-  mask-image:
-    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
-    linear-gradient(to bottom, #000 0%, #000 68%, transparent 82%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-
 .radar-pulse {
   filter: drop-shadow(0 0 8px rgba(22,199,132,.28));
   animation: radar-pulse 2.4s ease-in-out infinite;
