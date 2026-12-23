@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   Code2,
+  Fingerprint,
   KeyRound,
   Link2,
   Mail,
@@ -23,7 +24,7 @@ export default function Home() {
   return (
     <main>
       <section id="about" className="hero-grid relative scroll-mt-20 overflow-hidden">
-        <div className="mx-auto grid min-h-[680px] max-w-[1180px] grid-cols-1 items-center gap-10 px-5 py-16 lg:px-8 lg:py-20">
+        <div className="mx-auto grid min-h-[680px] max-w-[1180px] items-center gap-10 px-5 py-16 lg:grid-cols-[1.08fr_0.92fr] lg:px-8 lg:py-20">
           <div className="relative z-10 max-w-3xl text-center lg:text-left">
             <div className="mx-auto mb-5 grid h-12 w-12 place-items-center rounded-full border border-emerald-400/25 bg-emerald-400/[0.08] text-[#16C784] shadow-[0_0_35px_rgba(22,199,132,0.12)] lg:mx-0">
               <KeyRound size={20} strokeWidth={1.6} />
@@ -65,6 +66,44 @@ export default function Home() {
             </div>
           </div>
 
+          <div
+            aria-hidden="true"
+            className="relative mx-auto h-[360px] w-[360px] max-w-full sm:h-[430px] sm:w-[430px]"
+          >
+            <svg
+              className="absolute inset-0 h-full w-full opacity-50"
+              viewBox="0 0 430 430"
+              fill="none"
+            >
+              <path d="M78 116C126 76 168 68 215 68" stroke="#16C784" strokeOpacity=".8" strokeDasharray="5 7" />
+              <path d="M352 112C328 82 310 73 289 68" stroke="#16C784" strokeOpacity=".65" strokeDasharray="5 7" />
+              <path d="M74 330C102 350 136 360 166 362" stroke="#16C784" strokeOpacity=".55" strokeDasharray="5 7" />
+            </svg>
+            <div className="cyber-orbit absolute left-1/2 top-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-emerald-400/35 sm:h-[340px] sm:w-[340px]" />
+            <div className="absolute left-1/2 top-1/2 h-[305px] w-[305px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-emerald-500/20 sm:h-[375px] sm:w-[375px]" />
+            <div className="absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border border-emerald-400/55 bg-[radial-gradient(circle,rgba(22,199,132,0.28)_0%,rgba(11,17,30,0.95)_75%)] shadow-[0_0_55px_rgba(22,199,132,0.12),inset_0_0_50px_rgba(22,199,132,0.08)] sm:h-[316px] sm:w-[316px]">
+              <div
+                className="absolute inset-0 opacity-25"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(rgba(22,199,132,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(22,199,132,.18) 1px, transparent 1px)",
+                  backgroundSize: "22px 22px",
+                }}
+              />
+              <Fingerprint
+                size={148}
+                strokeWidth={0.45}
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[#16C784]/50"
+              />
+              <div className="pointer-events-none absolute inset-x-8 bottom-5 h-12 rounded-full bg-[radial-gradient(ellipse,rgba(7,11,14,0.78),transparent_72%)] blur-md" />
+            </div>
+            <div className="absolute left-1 top-12 grid h-16 w-16 place-items-center rounded-[20px] border border-emerald-400/35 bg-[#0D1723] text-[#16C784] shadow-[0_0_25px_rgba(22,199,132,0.10)] sm:left-4 sm:h-20 sm:w-20">
+              <Shield size={29} strokeWidth={1.4} />
+            </div>
+            <div className="absolute right-0 top-16 grid h-16 w-16 place-items-center rounded-full border border-emerald-400/30 bg-[#0D1723] text-[#16C784] sm:right-3 sm:h-20 sm:w-20">
+              <Radar size={31} strokeWidth={1.3} className="radar-pulse" />
+            </div>
+          </div>
         </div>
       </section>
 
