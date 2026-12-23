@@ -1,15 +1,16 @@
 import { NextResponse } from "next/server";
 
 const MODEL_FALLBACKS = [
-  "openrouter/auto",
-  "meta-llama/llama-3.3-70b-instruct:free",
-  "google/gemma-3-27b-it:free",
-  "mistralai/mistral-small-3.1-24b-instruct:free",
+  "openrouter/free",
+  "google/gemma-4-31b-it:free",
+  "google/gemma-4-26b-a4b-it:free",
+  "prime-intellect/intellect-4:free",
 ];
 const MAX_MESSAGES = 8;
 const MAX_MESSAGE_LENGTH = 2_000;
 const MAX_BODY_LENGTH = 48_000;
 const MODEL_TIMEOUT_MS = 12_000;
+const MAX_LOGGED_UPSTREAM_BODY_LENGTH = 2_000;
 const MAINTENANCE_REPLY =
   "Comms channel is currently in maintenance. Reach Roman directly at crackaa404@gmail.com or on Instagram @roman_xsec.";
 
@@ -67,6 +68,43 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
+function redactUpstreamValue(value: unknown, apiKey: string): unknown {
+  if (typeof value === "string") {
+    return value
+      .replaceAll(apiKey, "[REDACTED]")
+      .replace(/sk-or-v1-[\w-]+/gi, "[REDACTED]")
+      .replace(/Bearer\s+\S+/gi, "Bearer [REDACTED]");
+  }
+
+  if (Array.isArray(value)) {
+    return value.map((item) => redactUpstreamValue(item, apiKey));
+  }
+
+  if (isRecord(value)) {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [
+        key,
+        /api[-_]?key|authorization|token|secret|credential/i.test(key)
+          ? "[REDACTED]"
+          : redactUpstreamValue(item, apiKey),
+      ]),
+    );
+  }
+
+  return value;
+}
+
+function sanitizeUpstreamErrorBody(body: string, apiKey: string): string {
+  let sanitizedBody: string;
+  try {
+    sanitizedBody = JSON.stringify(redactUpstreamValue(JSON.parse(body), apiKey));
+  } catch {
+    sanitizedBody = String(redactUpstreamValue(body, apiKey));
+  }
+
+  return sanitizedBody.slice(0, MAX_LOGGED_UPSTREAM_BODY_LENGTH);
+}
+
 function sanitizeMessages(value: unknown): ChatMessage[] | null {
   if (!Array.isArray(value)) return null;
 
@@ -110,9 +148,12 @@ function extractReply(payload: unknown): string | null {
 }
 
 export async function POST(request: Request) {
-  const apiKey = process.env.OPENROUTER_API_KEY;
+  const apiKey = process.env.OPENROUTER_API_KEY?.trim();
   if (!apiKey) {
-    return NextResponse.json({ reply: MAINTENANCE_REPLY }, { status: 503 });
+    console.error(
+      "Roman Assistant is unavailable because OPENROUTER_API_KEY is missing or blank.",
+    );
+    return NextResponse.json({ reply: MAINTENANCE_REPLY });
   }
 
   const contentLength = Number(request.headers.get("content-length") ?? 0);
@@ -162,17 +203,19 @@ export async function POST(request: Request) {
         signal: controller.signal,
       });
 
+      const upstreamBody = await upstream.text();
       if (!upstream.ok) {
         console.warn("OpenRouter request failed.", {
           model,
           status: upstream.status,
+          body: sanitizeUpstreamErrorBody(upstreamBody, apiKey),
         });
         continue;
       }
 
       let payload: unknown;
       try {
-        payload = await upstream.json();
+        payload = JSON.parse(upstreamBody);
       } catch {
         console.warn("OpenRouter returned invalid JSON.", { model });
         continue;
@@ -184,12 +227,19 @@ export async function POST(request: Request) {
     } catch (error) {
       console.warn("OpenRouter request could not be completed.", {
         model,
-        cause: error instanceof Error ? error.name : "unknown",
+        cause: controller.signal.aborted
+          ? "timeout"
+          : error instanceof Error
+            ? error.name
+            : "unknown",
       });
     } finally {
       clearTimeout(timeout);
     }
   }
 
-  return jsonError("The assistant is temporarily unavailable. Please try again shortly.", 502);
+  console.error(
+    "OpenRouter exhausted all configured models; returning the assistant fallback reply.",
+  );
+  return NextResponse.json({ reply: MAINTENANCE_REPLY });
 }

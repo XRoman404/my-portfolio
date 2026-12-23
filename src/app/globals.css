@@ -130,6 +130,10 @@ body {
   transform-origin: top right;
 }
 
+.assistant-bot-idle {
+  animation: assistant-bot-idle 3.2s ease-in-out infinite;
+}
+
 @keyframes orbit-pulse {
   50% { box-shadow: 0 0 58px rgba(22,199,132,.14), inset 0 0 28px rgba(22,199,132,.06); }
 }
@@ -139,6 +143,11 @@ body {
 @keyframes assistant-panel-enter {
   from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: translateY(0); }
+}
+@keyframes assistant-bot-idle {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-2px) rotate(-5deg); }
+  70% { transform: translateY(1px) rotate(3deg); }
 }
 
 .section-kicker {
@@ -207,7 +216,8 @@ a.channel-link:hover { border-color: rgba(52,211,153,.20); color: #F3F5F8; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .assistant-panel {
+  .assistant-panel,
+  .assistant-bot-idle {
     animation: none !important;
   }
 }
