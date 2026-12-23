@@ -1,7 +1,6 @@
 import {
   ArrowRight,
   Code2,
-  Fingerprint,
   KeyRound,
   Link2,
   Mail,
@@ -75,8 +74,11 @@ export default function Home() {
             <div className="cyber-orbit absolute left-1/2 top-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-emerald-400/35 sm:h-[340px] sm:w-[340px]" />
             <div className="absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border border-emerald-400/55 bg-[radial-gradient(circle,rgba(22,199,132,0.28)_0%,rgba(11,17,30,0.95)_75%)] shadow-[0_0_55px_rgba(22,199,132,0.12),inset_0_0_50px_rgba(22,199,132,0.08)] sm:h-[316px] sm:w-[316px]">
               <div className="absolute inset-0 opacity-25" style={{ backgroundImage: "linear-gradient(rgba(22,199,132,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(22,199,132,.18) 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
-              <Fingerprint size={148} strokeWidth={0.45} className="absolute left-1/2 top-[58%] -translate-x-1/2 -translate-y-1/2 text-[#16C784]/50" />
-              <div className="absolute bottom-10 left-1/2 h-24 w-36 -translate-x-1/2 rounded-t-full bg-[#111827] opacity-90" />
+              <img
+                src="/pic.jpg"
+                alt="Inam Ul Hassan Roman"
+                className="hero-portrait absolute left-1/2 top-0 z-10 h-[132%] w-auto max-w-none -translate-x-1/2 object-contain object-top"
+              />
             </div>
             <div className="absolute left-1 top-12 grid h-16 w-16 place-items-center rounded-[20px] border border-emerald-400/35 bg-[#0D1723] text-[#16C784] shadow-[0_0_25px_rgba(22,199,132,0.10)] sm:left-4 sm:h-20 sm:w-20">
               <Shield size={29} strokeWidth={1.4} />

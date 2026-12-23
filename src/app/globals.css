@@ -120,38 +120,24 @@ body {
   animation: orbit-pulse 4s ease-in-out infinite;
 }
 
+.hero-portrait {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to bottom, #000 0%, #000 68%, transparent 82%);
+  mask-image:
+    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to bottom, #000 0%, #000 68%, transparent 82%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
 .radar-pulse {
   filter: drop-shadow(0 0 8px rgba(22,199,132,.28));
   animation: radar-pulse 2.4s ease-in-out infinite;
 }
 
-.robot-badge,
-.chatbot-launcher {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(#0F172A, #0F172A) padding-box,
-    linear-gradient(135deg, rgba(34,211,238,.62), rgba(22,199,132,.66)) border-box;
-}
-
-.chatbot-launcher {
-  box-shadow: 0 0 24px rgba(22,199,132,.25);
-}
-
-.robot-eye {
-  filter: drop-shadow(0 0 3px rgba(34,211,238,.9));
-}
-
-.robot-wave-arm {
-  animation: robot-wave 1.3s ease-in-out 4;
-}
-
-.chatbot-launcher:hover .robot-wave-arm,
-.chatbot-launcher:focus-visible .robot-wave-arm {
-  animation: robot-wave 1.1s ease-in-out infinite;
-}
-
-.chatbot-panel {
-  animation: chatbot-panel-enter 180ms ease-out both;
+.assistant-panel {
+  animation: assistant-panel-enter 180ms ease-out both;
   transform-origin: top right;
 }
 
@@ -161,15 +147,7 @@ body {
 @keyframes radar-pulse {
   50% { opacity: .55; transform: scale(.94); }
 }
-@keyframes robot-wave {
-  0% { transform: rotate(0deg); }
-  20% { transform: rotate(-24deg); }
-  40% { transform: rotate(22deg); }
-  60% { transform: rotate(-20deg); }
-  80% { transform: rotate(18deg); }
-  100% { transform: rotate(0deg); }
-}
-@keyframes chatbot-panel-enter {
+@keyframes assistant-panel-enter {
   from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: translateY(0); }
 }
@@ -240,8 +218,7 @@ a.channel-link:hover { border-color: rgba(52,211,153,.20); color: #F3F5F8; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .robot-wave-arm,
-  .chatbot-panel {
+  .assistant-panel {
     animation: none !important;
   }
 }
