@@ -1,15 +1,13 @@
 import {
   ArrowRight,
-  Code2,
   Fingerprint,
   KeyRound,
-  Link2,
-  Mail,
   Radar,
   Shield,
   Swords,
 } from "lucide-react";
 import Link from "next/link";
+import { ContactChannels } from "@/components/ContactChannels";
 import { ContactForm } from "@/components/ContactForm";
 import { WorkGrid } from "@/components/WorkGrid";
 
@@ -179,12 +177,7 @@ export default function Home() {
             <p className="mt-5 max-w-md text-sm leading-7 text-[#94A3B8]">
               Share a high-level objective, target context, and preferred timeline. Sensitive details can be exchanged after authorization is confirmed.
             </p>
-            <div className="mt-8 space-y-3">
-              <a href="mailto:security@[yourdomain].com" className="channel-link"><Mail size={16} /> security@[yourdomain].com</a>
-              <a href="https://github.com/" target="_blank" rel="noreferrer" className="channel-link"><Code2 size={16} /> GitHub Profile</a>
-              <a href="https://linkedin.com/" target="_blank" rel="noreferrer" className="channel-link"><Link2 size={16} /> LinkedIn Profile</a>
-              <div className="channel-link"><Radar size={16} /> PGP / Security Note available</div>
-            </div>
+            <ContactChannels />
             <div className="mt-7 rounded-lg border border-emerald-400/15 bg-emerald-400/[0.05] px-4 py-3 text-xs leading-5 text-[#CFE6DE]">
               Authorized engagements &amp; inquiries only
             </div>
