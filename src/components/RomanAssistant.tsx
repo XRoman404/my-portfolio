@@ -112,7 +112,7 @@ export function RomanAssistant() {
         fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: conversation.slice(-6) }),
+          body: JSON.stringify({ messages: conversation.slice(-8) }),
         });
       let response: Response;
       try {
