@@ -11,8 +11,6 @@ const MAX_MESSAGE_LENGTH = 2_000;
 const MAX_BODY_LENGTH = 48_000;
 const MODEL_TIMEOUT_MS = 4_500;
 const MAX_LOGGED_UPSTREAM_BODY_LENGTH = 2_000;
-const MAINTENANCE_REPLY =
-  "Comms channel is currently in maintenance. Reach Roman directly at crackaa404@gmail.com or on Instagram @roman_xsec.";
 
 const VERIFIED_KNOWLEDGE_BASE = `PROFILE
 - Name: Inam Ul Hassan Roman.
@@ -59,10 +57,6 @@ type ChatMessage = {
   role: "user" | "assistant";
   content: string;
 };
-
-function jsonError(error: string, status: number) {
-  return NextResponse.json({ error }, { status });
-}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
@@ -147,40 +141,54 @@ function extractReply(payload: unknown): string | null {
   return null;
 }
 
-export async function POST(request: Request) {
-  const apiKey = process.env.OPENROUTER_API_KEY?.trim();
-  if (!apiKey) {
-    console.error(
-      "Roman Assistant is unavailable because OPENROUTER_API_KEY is missing or blank.",
-    );
-    return NextResponse.json(
-      { error: "missing_key", reply: MAINTENANCE_REPLY },
-      { status: 503 },
-    );
+function getRomanFallbackReply(message: string): string {
+  const prompt = message.toLowerCase();
+
+  if (
+    /why.{0,24}hire|skills?|credibility|credentials?|qualifications?|good fit|what can roman do|capabilities/.test(
+      prompt,
+    )
+  ) {
+    return "Roman brings a CEH-backed, dual offensive-and-defensive mindset: authorized Web/API VAPT, Active Directory hardening, CCNA-level networking, FortiGate firewall security, and Python/Agentic AI automation. The focus is practical validation, clear findings, and remediation—not noise. Ask about a specific capability or engagement scope.";
   }
 
+  if (
+    /email|contact|hire|hiring|reach|inquir|direct message|\bdm\b|quote|engagement/.test(
+      prompt,
+    )
+  ) {
+    return "For contact, hiring, or an authorized security engagement, email Roman at crackaa404@gmail.com or message @roman_xsec on Instagram (https://instagram.com/roman_xsec). Share a high-level objective and preferred timeline; confirm written authorization and scope before any testing.";
+  }
+
+  return "Welcome to Roman’s security desk—attacker curiosity, defender discipline, and no mystery smoke. Roman is a CEH-certified security analyst focused on authorized VAPT and resilient defenses. Ask me about VAPT, his skills, or direct contact at crackaa404@gmail.com.";
+}
+
+export async function POST(request: Request) {
+  const apiKey = process.env.OPENROUTER_API_KEY?.trim();
   const contentLength = Number(request.headers.get("content-length") ?? 0);
   if (contentLength > MAX_BODY_LENGTH) {
-    return jsonError("The request is too large.", 413);
+    return NextResponse.json({ reply: getRomanFallbackReply("") });
   }
 
   let body: unknown;
   try {
     const rawBody = await request.text();
     if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_LENGTH) {
-      return jsonError("The request is too large.", 413);
+      return NextResponse.json({ reply: getRomanFallbackReply("") });
     }
     body = JSON.parse(rawBody);
   } catch {
-    return jsonError("Invalid JSON request body.", 400);
+    return NextResponse.json({ reply: getRomanFallbackReply("") });
   }
 
   const messages = isRecord(body) ? sanitizeMessages(body.messages) : null;
   if (!messages) {
-    return jsonError(
-      "messages must include at least one valid user or assistant message and end with a user message.",
-      400,
-    );
+    return NextResponse.json({ reply: getRomanFallbackReply("") });
+  }
+
+  const latestMessage = messages.at(-1)?.content ?? "";
+  if (!apiKey) {
+    return NextResponse.json({ reply: getRomanFallbackReply(latestMessage) });
   }
 
   for (const model of MODEL_FALLBACKS) {
@@ -241,8 +249,5 @@ export async function POST(request: Request) {
     }
   }
 
-  console.error(
-    "OpenRouter exhausted all configured models; returning an upstream error.",
-  );
-  return jsonError(MAINTENANCE_REPLY, 502);
+  return NextResponse.json({ reply: getRomanFallbackReply(latestMessage) });
 }

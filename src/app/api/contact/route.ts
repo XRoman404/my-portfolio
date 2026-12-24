@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 const CONTACT_EMAIL = "crackaa404@gmail.com";
 const MAX_BODY_BYTES = 12_000;
+const UPSTREAM_TIMEOUT_MS = 10_000;
 
 type ContactInquiry = {
   name: string;
@@ -50,6 +51,24 @@ function parseInquiry(value: unknown): ContactInquiry | null {
   return inquiry;
 }
 
+function fallbackResponse(inquiry: ContactInquiry) {
+  const subject = `[Roman Sec Inquiry] ${inquiry.inquiryType} from ${inquiry.name}`;
+  const body = [
+    `Name: ${inquiry.name}`,
+    `Email: ${inquiry.email}`,
+    `Inquiry Type: ${inquiry.inquiryType}`,
+    "",
+    "Message:",
+    inquiry.message,
+  ].join("\n");
+  const params = new URLSearchParams({ subject, body });
+
+  return NextResponse.json({
+    fallbackMailto: true,
+    mailtoUrl: `mailto:${CONTACT_EMAIL}?${params.toString()}`,
+  });
+}
+
 export async function POST(request: Request) {
   const rawBody = await request.text();
   if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
@@ -73,13 +92,11 @@ export async function POST(request: Request) {
 
   const accessKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
   if (!accessKey) {
-    console.error("Contact form delivery is unavailable because WEB3FORMS_ACCESS_KEY is missing.");
-    return NextResponse.json(
-      { error: "Contact form delivery is not configured." },
-      { status: 503 },
-    );
+    return fallbackResponse(inquiry);
   }
 
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
   try {
     const upstream = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -95,25 +112,14 @@ export async function POST(request: Request) {
         message: inquiry.message,
       }),
       cache: "no-store",
+      signal: controller.signal,
     });
 
-    let response: unknown;
-    try {
-      response = await upstream.json();
-    } catch {
-      console.error("Web3Forms returned an invalid response.");
-      return NextResponse.json(
-        { error: "The inquiry could not be delivered. Please use the email fallback." },
-        { status: 502 },
-      );
-    }
+    const response: unknown = await upstream.json();
 
     if (!upstream.ok || !isRecord(response) || response.success !== true) {
       console.error("Web3Forms rejected a contact inquiry.", { status: upstream.status });
-      return NextResponse.json(
-        { error: "The inquiry could not be delivered. Please use the email fallback." },
-        { status: 502 },
-      );
+      return fallbackResponse(inquiry);
     }
 
     return NextResponse.json({ success: true });
@@ -121,9 +127,8 @@ export async function POST(request: Request) {
     console.error("Contact inquiry could not reach Web3Forms.", {
       cause: error instanceof Error ? error.name : "unknown",
     });
-    return NextResponse.json(
-      { error: "The inquiry could not be delivered. Please use the email fallback." },
-      { status: 502 },
-    );
+    return fallbackResponse(inquiry);
+  } finally {
+    clearTimeout(timeout);
   }
 }

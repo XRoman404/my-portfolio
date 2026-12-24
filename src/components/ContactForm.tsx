@@ -28,8 +28,13 @@ function createMailtoFallback({ name, email, inquiryType, message }: Inquiry) {
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [deliveryError, setDeliveryError] = useState("");
-  const [fallbackHref, setFallbackHref] = useState("");
+  const [handoffHref, setHandoffHref] = useState("");
+
+  function startMailtoHandoff(href: string) {
+    setHandoffHref(href);
+    setStatus("success");
+    window.location.href = href;
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -53,37 +58,51 @@ export function ContactForm() {
     }
 
     setStatus("loading");
-    setDeliveryError("");
-    setFallbackHref("");
+    setHandoffHref("");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20_000);
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(inquiry),
+        signal: controller.signal,
       });
       const result: unknown = await response.json();
 
-      if (!response.ok || typeof result !== "object" || result === null || !("success" in result) || result.success !== true) {
-        const message =
-          typeof result === "object" &&
-          result !== null &&
-          "error" in result &&
-          typeof result.error === "string"
-            ? result.error
-            : "The inquiry could not be delivered.";
-        throw new Error(message);
+      if (
+        typeof result === "object" &&
+        result !== null &&
+        "fallbackMailto" in result &&
+        result.fallbackMailto === true
+      ) {
+        const mailtoUrl =
+          "mailtoUrl" in result &&
+          typeof result.mailtoUrl === "string" &&
+          result.mailtoUrl.startsWith("mailto:crackaa404@gmail.com?")
+            ? result.mailtoUrl
+            : createMailtoFallback(inquiry);
+        startMailtoHandoff(mailtoUrl);
+        return;
       }
 
-      setStatus("success");
-    } catch (error) {
-      setDeliveryError(
-        error instanceof Error
-          ? error.message
-          : "The inquiry could not be delivered. Please use the email fallback.",
-      );
-      setFallbackHref(createMailtoFallback(inquiry));
-      setStatus("error");
+      if (
+        response.ok &&
+        typeof result === "object" &&
+        result !== null &&
+        "success" in result &&
+        result.success === true
+      ) {
+        setStatus("success");
+        return;
+      }
+
+      startMailtoHandoff(createMailtoFallback(inquiry));
+    } catch {
+      startMailtoHandoff(createMailtoFallback(inquiry));
+    } finally {
+      window.clearTimeout(timeout);
     }
   }
 
@@ -126,17 +145,19 @@ export function ContactForm() {
         {(status === "idle" || status === "error") && <><Send size={15} /> Send Secure Inquiry</>}
       </button>
       {status === "success" && (
-        <p role="status" className="mt-3 text-center text-xs text-emerald-300">Verified: your inquiry was delivered successfully.</p>
-      )}
-      {deliveryError && (
-        <div role="alert" className="mt-3 text-center text-xs text-red-300">
-          <p>{deliveryError}</p>
-          <a
-            href={fallbackHref}
-            className="mt-2 inline-flex min-h-10 items-center justify-center rounded-lg border border-emerald-400/40 px-4 font-semibold text-emerald-300 transition hover:bg-emerald-400/10"
-          >
-            Email your inquiry instead
-          </a>
+        <div role="status" className="mt-3 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.05] p-4 text-center text-xs leading-5 text-emerald-200">
+          {handoffHref ? (
+            <>
+              <p>Your email app should open with your inquiry ready. Press Send to complete delivery.</p>
+              <p className="mt-2">
+                Email <a className="underline underline-offset-2" href={handoffHref}>crackaa404@gmail.com</a>
+                {" "}or message{" "}
+                <a className="underline underline-offset-2" href="https://instagram.com/roman_xsec" target="_blank" rel="noreferrer">@roman_xsec</a>.
+              </p>
+            </>
+          ) : (
+            <p>Verified: your inquiry was delivered successfully.</p>
+          )}
         </div>
       )}
     </form>
