@@ -3,36 +3,14 @@
 import { CheckCircle2, LoaderCircle, Send } from "lucide-react";
 import { FormEvent, useState } from "react";
 
-type Inquiry = {
-  name: string;
-  email: string;
-  inquiryType: string;
-  message: string;
-};
-
-function createMailtoFallback({ name, email, inquiryType, message }: Inquiry) {
-  const subject = `[Roman Sec Inquiry] ${inquiryType} from ${name}`;
-  const body = [
-    `Name: ${name}`,
-    `Email: ${email}`,
-    `Inquiry Type: ${inquiryType}`,
-    "",
-    "Message:",
-    message,
-  ].join("\n");
-  const params = new URLSearchParams({ subject, body });
-
-  return `mailto:crackaa404@gmail.com?${params.toString()}`;
-}
-
 export function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "delivered" | "fallback" | "error">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [handoffHref, setHandoffHref] = useState("");
 
   function startMailtoHandoff(href: string) {
     setHandoffHref(href);
-    setStatus("success");
+    setStatus("fallback");
     window.location.href = href;
   }
 
@@ -82,7 +60,11 @@ export function ContactForm() {
           typeof result.mailtoUrl === "string" &&
           result.mailtoUrl.startsWith("mailto:crackaa404@gmail.com?")
             ? result.mailtoUrl
-            : createMailtoFallback(inquiry);
+            : null;
+        if (!mailtoUrl) {
+          setStatus("error");
+          return;
+        }
         startMailtoHandoff(mailtoUrl);
         return;
       }
@@ -91,16 +73,16 @@ export function ContactForm() {
         response.ok &&
         typeof result === "object" &&
         result !== null &&
-        "success" in result &&
-        result.success === true
+        "delivered" in result &&
+        result.delivered === true
       ) {
-        setStatus("success");
+        setStatus("delivered");
         return;
       }
 
-      startMailtoHandoff(createMailtoFallback(inquiry));
+      setStatus("error");
     } catch {
-      startMailtoHandoff(createMailtoFallback(inquiry));
+      setStatus("error");
     } finally {
       window.clearTimeout(timeout);
     }
@@ -137,27 +119,32 @@ export function ContactForm() {
       </label>
       <button
         type="submit"
-        disabled={status === "loading" || status === "success"}
+        disabled={status === "loading" || status === "delivered"}
         className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 px-5 text-sm font-semibold text-[#07110D] transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-70"
       >
         {status === "loading" && <><LoaderCircle size={16} className="animate-spin" /> Sending...</>}
-        {status === "success" && <><CheckCircle2 size={16} /> Inquiry Received</>}
-        {(status === "idle" || status === "error") && <><Send size={15} /> Send Secure Inquiry</>}
+        {status === "delivered" && <><CheckCircle2 size={16} /> Inquiry Received</>}
+        {(status === "idle" || status === "fallback" || status === "error") && <><Send size={15} /> Send Secure Inquiry</>}
       </button>
-      {status === "success" && (
+      {status === "delivered" && (
         <div role="status" className="mt-3 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.05] p-4 text-center text-xs leading-5 text-emerald-200">
-          {handoffHref ? (
-            <>
-              <p>Your email app should open with your inquiry ready. Press Send to complete delivery.</p>
-              <p className="mt-2">
-                Email <a className="underline underline-offset-2" href={handoffHref}>crackaa404@gmail.com</a>
-                {" "}or message{" "}
-                <a className="underline underline-offset-2" href="https://instagram.com/roman_xsec" target="_blank" rel="noreferrer">@roman_xsec</a>.
-              </p>
-            </>
-          ) : (
-            <p>Verified: your inquiry was delivered successfully.</p>
-          )}
+          <p>Inquiry received — Roman will reply shortly</p>
+        </div>
+      )}
+      {status === "fallback" && (
+        <div role="status" className="mt-3 rounded-lg border border-amber-400/20 bg-amber-400/[0.05] p-4 text-center text-xs leading-5 text-amber-200">
+          <p>
+            Direct email client opened — or email{" "}
+            <a className="underline underline-offset-2" href={handoffHref}>crackaa404@gmail.com</a> directly.
+          </p>
+        </div>
+      )}
+      {status === "error" && (
+        <div role="alert" className="mt-3 rounded-lg border border-red-400/20 bg-red-400/[0.05] p-4 text-center text-xs leading-5 text-red-200">
+          <p>
+            We could not confirm delivery. Please email{" "}
+            <a className="underline underline-offset-2" href="mailto:crackaa404@gmail.com">crackaa404@gmail.com</a> directly.
+          </p>
         </div>
       )}
     </form>

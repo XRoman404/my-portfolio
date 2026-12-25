@@ -52,18 +52,12 @@ function parseInquiry(value: unknown): ContactInquiry | null {
 }
 
 function fallbackResponse(inquiry: ContactInquiry) {
-  const subject = `[Roman Sec Inquiry] ${inquiry.inquiryType} from ${inquiry.name}`;
-  const body = [
-    `Name: ${inquiry.name}`,
-    `Email: ${inquiry.email}`,
-    `Inquiry Type: ${inquiry.inquiryType}`,
-    "",
-    "Message:",
-    inquiry.message,
-  ].join("\n");
+  const subject = `[Roman-Sec Inquiry] ${inquiry.inquiryType} — ${inquiry.name}`;
+  const body = `Inquiry Type: ${inquiry.inquiryType}\nSender Email: ${inquiry.email}\n\nMessage:\n${inquiry.message}`;
   const params = new URLSearchParams({ subject, body });
 
   return NextResponse.json({
+    success: false,
     fallbackMailto: true,
     mailtoUrl: `mailto:${CONTACT_EMAIL}?${params.toString()}`,
   });
@@ -103,13 +97,12 @@ export async function POST(request: Request) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         access_key: accessKey,
-        to: CONTACT_EMAIL,
         name: inquiry.name,
         email: inquiry.email,
-        inquiryType: inquiry.inquiryType,
-        subject: `[Roman Sec Inquiry] ${inquiry.inquiryType} from ${inquiry.name}`,
         replyto: inquiry.email,
-        message: inquiry.message,
+        subject: `[Roman-Sec Inquiry] ${inquiry.inquiryType} — ${inquiry.name}`,
+        from_name: "Roman-Sec Portfolio",
+        message: `Inquiry Type: ${inquiry.inquiryType}\nSender Email: ${inquiry.email}\n\nMessage:\n${inquiry.message}`,
       }),
       cache: "no-store",
       signal: controller.signal,
@@ -122,7 +115,7 @@ export async function POST(request: Request) {
       return fallbackResponse(inquiry);
     }
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, delivered: true });
   } catch (error) {
     console.error("Contact inquiry could not reach Web3Forms.", {
       cause: error instanceof Error ? error.name : "unknown",
